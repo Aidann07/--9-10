@@ -88,24 +88,3 @@ npm start
 2. Коллекцияның **Variables** бөлімінде `baseUrl` мәнін қойыңыз (`http://localhost:3000` немесе Render адресі).
 3. **Run collection** — 37 сұраныс ретімен орындалады, токендер автоматты сақталады.
 
-## Deployment (Render)
-
-1. Жобаны GitHub-қа жүктеңіз.
-2. render.com → **New → Blueprint** → репозиторийді таңдаңыз (`render.yaml` автоматты оқылады).
-   Немесе **New → Web Service**: Build `npm install`, Start `npm start`.
-3. **Environment** бөлімінде `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` мәндерін енгізіңіз.
-4. Deploy аяқталған соң `https://<атауы>.onrender.com/api-docs` ашылуын тексеріңіз.
-
-> Render-дің тегін тарифінде диск уақытша: сервер қайта іске қосылғанда SQLite деректері бастапқы күйге оралады. Оқу жобасы үшін бұл қалыпты жағдай.
-
-## Жоба құрылымы
-
-```
-app.js                 маршруттар
-database.js            SQLite кестелері, admin seed
-middleware/auth.js     JWT: authenticate (401), authorize (403)
-services/external.js   Open-Meteo, ExchangeRate-API
-docs/openapi.js        Swagger / OpenAPI 3.0
-postman/               Postman Collection
-views/, public/        EJS беттері, CSS, auth.js
-```
